@@ -44,7 +44,13 @@ export default function Projects() {
             }))}
             live={p.live}
             github={p.github}
-            viewLabel={t("projects.view")}
+            viewLabel={p.liveLabel?.[locale] ?? t("projects.view")}
+            caseStudy={
+              p.caseStudy && {
+                href: p.caseStudy.href,
+                label: p.caseStudy.label[locale],
+              }
+            }
             githubLabel={t("projects.github")}
             newTabLabel={t("a11y.newTab")}
             details={{

@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "@/i18n/navigation";
 
 // Revela ao rolar os elementos marcados com `data-reveal`: cada um uma única vez,
 // com 15% visível. Com movimento reduzido (ou sem IntersectionObserver) não faz
 // nada, e o conteúdo fica visível desde o início.
 export default function ScrollEffects() {
+  const pathname = usePathname();
+
   useEffect(() => {
     const root = document.documentElement;
     if (
@@ -71,7 +74,7 @@ export default function ScrollEffects() {
       pauseIo.disconnect();
       delete root.dataset.motion;
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

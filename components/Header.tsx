@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import LanguageToggle from "./LanguageToggle";
 import ThemeToggle from "./ThemeToggle";
 import styles from "./Header.module.css";
@@ -12,6 +12,8 @@ type SectionId = (typeof SECTIONS)[number];
 
 export default function Header() {
   const t = useTranslations();
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<SectionId | null>(null);
@@ -81,14 +83,15 @@ export default function Header() {
       if (el) observer.observe(el);
     }
     return () => observer.disconnect();
-  }, []);
+    // As seções são recriadas ao voltar de outra página.
+  }, [pathname]);
 
   // Sublinhado coral que desliza de um link para o outro (só no menu do desktop).
   useLayoutEffect(() => {
     const place = () => {
       const indicator = indicatorRef.current;
       if (!indicator) return;
-      const link = active ? linkRefs.current[active] : null;
+      const link = isHome && active ? linkRefs.current[active] : null;
       if (!link) {
         indicator.style.opacity = "0";
         return;
@@ -102,7 +105,7 @@ export default function Header() {
     // As fontes mudam a largura dos links quando terminam de carregar.
     document.fonts?.ready.then(place);
     return () => window.removeEventListener("resize", place);
-  }, [active]);
+  }, [active, isHome]);
 
   // Menu do celular: Esc fecha e devolve o foco; toque fora também fecha.
   useEffect(() => {
@@ -125,25 +128,28 @@ export default function Header() {
   }, [open]);
 
   const makeLinks = (desktop: boolean) =>
-    SECTIONS.map((id) => (
-      <li key={id}>
-        <a
-          ref={
-            desktop
-              ? (el) => {
-                  linkRefs.current[id] = el;
-                }
-              : undefined
-          }
-          href={`#${id}`}
-          className={styles.link}
-          aria-current={active === id ? "location" : undefined}
-          onClick={() => setOpen(false)}
-        >
-          {t(`nav.${id}`)}
-        </a>
-      </li>
-    ));
+    SECTIONS.map((id) => {
+      const props = {
+        ref: desktop
+          ? (el: HTMLAnchorElement | null) => {
+              linkRefs.current[id] = el;
+            }
+          : undefined,
+        className: styles.link,
+        "aria-current": isHome && active === id ? ("location" as const) : undefined,
+        onClick: () => setOpen(false),
+        children: t(`nav.${id}`),
+      };
+      return (
+        <li key={id}>
+          {isHome ? (
+            <a {...props} href={`#${id}`} />
+          ) : (
+            <Link {...props} href={`/#${id}`} />
+          )}
+        </li>
+      );
+    });
 
   return (
     <header

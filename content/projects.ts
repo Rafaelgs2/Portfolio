@@ -19,6 +19,8 @@
 // - `related`: etiqueta com link para a carta de outro projeto (`id` dele).
 // - `extraLinks`: links além de `live` e `github`. A carta mostra só o primeiro e o
 //   painel de detalhes mostra todos.
+// - `liveLabel`: troca o texto do link de `live` (ex.: "Ver demo").
+// - `caseStudy`: página própria do projeto neste site, ligada na carta e no painel.
 // - `simulationNote`: a imagem da carta não é um print real. O texto aparece sob ela,
 //   e o texto alternativo passa a ser a legenda da primeira imagem da galeria.
 
@@ -45,6 +47,8 @@ export type Project = {
   status?: Bilingual;
   related?: { id: string; label: Bilingual };
   extraLinks?: { label: Bilingual; href: string }[];
+  liveLabel?: Bilingual;
+  caseStudy?: { href: string; label: Bilingual };
   simulationNote?: Bilingual;
 };
 
@@ -114,6 +118,74 @@ export const projects: Project[] = [
         {
           src: "/projects/cifro/mes.png",
           caption: { pt: "Resumo mensal com navegação entre períodos", en: "Monthly summary with navigation between periods" },
+        },
+      ],
+    },
+  },
+  {
+    id: "portal-turma-si",
+    type: { pt: "Full Stack", en: "Full Stack" },
+    title: "Portal da Turma SI",
+    summary: {
+      pt: "Prazos de uma turma de Sistemas de Informação num lugar só, com aviso antes de vencer.",
+      en: "An Information Systems class's deadlines in one place, with alerts before they are due.",
+    },
+    tech: ["React", "TypeScript", "Supabase", "n8n", "Vite", "Tailwind CSS", "Web Push", "pgTAP"],
+    image: "/projects/portal-turma-si.png",
+    // Demo aberta, com dados fictícios (não é o portal da turma).
+    live: "https://portal-turma-si-demo.vercel.app",
+    liveLabel: { pt: "Ver demo →", en: "View demo →" },
+    // Repositório privado: sem botão de código.
+    github: null,
+    caseStudy: {
+      href: "/projetos/portal-turma-si",
+      label: { pt: "Estudo de caso →", en: "Case study →" },
+    },
+    details: {
+      overview: {
+        pt: "Um portal web que reúne os prazos de uma turma de Sistemas de Informação num lugar só e avisa antes de vencer. Não é um sistema oficial da universidade.",
+        en: "A web portal that gathers an Information Systems class's deadlines in one place and warns before they are due. It is not an official university system.",
+      },
+      features: {
+        pt: [
+          "Prazos separados por urgência, com marcação individual de entregue.",
+          "Calendário no site e link pessoal para o Google Agenda, que pode ser revogado.",
+          "Avisos por email e no celular 30, 5, 3 e 1 dia antes, e no dia.",
+          "Resumo semanal por email.",
+          "Sugestão de prazos pelos alunos, com aprovação do admin.",
+          "Permissões aplicadas no banco com Row Level Security.",
+          "94 verificações de banco com pgTAP, além de testes do app, dos emails e das funções.",
+        ],
+        en: [
+          "Deadlines grouped by urgency, with each person marking what is handed in.",
+          "Calendar on the site and a personal, revocable Google Calendar link.",
+          "Email and phone alerts 30, 5, 3 and 1 day before, and on the day.",
+          "Weekly summary by email.",
+          "Students suggest deadlines and the admin approves them.",
+          "Permissions enforced in the database with Row Level Security.",
+          "94 database checks with pgTAP, plus tests for the app, the emails and the functions.",
+        ],
+      },
+      gallery: [
+        {
+          src: "/projects/portal-turma-si.png",
+          caption: { pt: "Prazos separados por urgência (dados fictícios)", en: "Deadlines grouped by urgency (fictional data)" },
+        },
+        {
+          src: "/projects/portal-turma-si/calendario.png",
+          caption: { pt: "Calendário do mês", en: "Monthly calendar" },
+        },
+        {
+          src: "/projects/portal-turma-si/admin.png",
+          caption: { pt: "Admin: prazos e quantas pessoas entregaram", en: "Admin: deadlines and how many people handed in" },
+        },
+        {
+          src: "/projects/portal-turma-si/sugestoes.png",
+          caption: { pt: "Admin: sugestões esperando aprovação", en: "Admin: suggestions waiting for approval" },
+        },
+        {
+          src: "/projects/portal-turma-si/celular.png",
+          caption: { pt: "Prazos e calendário no celular", en: "Deadlines and calendar on a phone" },
         },
       ],
     },

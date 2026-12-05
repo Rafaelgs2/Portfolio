@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { Link } from "@/i18n/navigation";
 import GifImage, { isGif, stillOf } from "./GifImage";
 import styles from "./ProjectModal.module.css";
 
@@ -36,6 +37,7 @@ type Props = {
   tech: string[];
   live: string | null;
   github: string | null;
+  caseStudy?: { href: string; label: string };
   extraLinks: { label: string; href: string }[];
   // A pausa dos GIFs vale para a carta e para o painel.
   paused: boolean;
@@ -56,6 +58,7 @@ export default function ProjectModal({
   tech,
   live,
   github,
+  caseStudy,
   extraLinks,
   paused,
   onTogglePaused,
@@ -269,12 +272,17 @@ export default function ProjectModal({
               ))}
             </ul>
 
-            {(live || firstLink || github) && (
+            {(caseStudy || live || firstLink || github) && (
               <div className={styles.links}>
+                {caseStudy && (
+                  <Link href={caseStudy.href} className="btn btn--primary">
+                    {caseStudy.label}
+                  </Link>
+                )}
                 {live && (
                   <a
                     href={live}
-                    className="btn btn--primary"
+                    className={caseStudy ? "btn btn--secondary" : "btn btn--primary"}
                     target="_blank"
                     rel="noopener noreferrer"
                   >

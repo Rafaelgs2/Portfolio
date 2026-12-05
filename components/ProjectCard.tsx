@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import { Link } from "@/i18n/navigation";
 import GifImage, { isGif } from "./GifImage";
 import ProjectModal, { type ProjectDetails } from "./ProjectModal";
 import styles from "./ProjectCard.module.css";
@@ -39,6 +40,7 @@ type Props = {
   extraLinks?: { label: string; href: string }[];
   live: string | null;
   github: string | null;
+  caseStudy?: { href: string; label: string };
   viewLabel: string;
   githubLabel: string;
   newTabLabel: string;
@@ -65,6 +67,7 @@ export default function ProjectCard({
   extraLinks = [],
   live,
   github,
+  caseStudy,
   viewLabel,
   githubLabel,
   newTabLabel,
@@ -202,8 +205,13 @@ export default function ProjectCard({
         <p className={styles.summary}>{summary}</p>
         <p className={styles.tech}>{tech.slice(0, MAX_TECH_ON_CARD).join(" · ")}</p>
 
-        {(live || cardLink || github) && (
+        {(caseStudy || live || cardLink || github) && (
           <div className={styles.links}>
+            {caseStudy && (
+              <Link href={caseStudy.href} className={styles.primary}>
+                {caseStudy.label}
+              </Link>
+            )}
             {live && (
               <a
                 href={live}
@@ -255,6 +263,7 @@ export default function ProjectCard({
             tech={tech}
             live={live}
             github={github}
+            caseStudy={caseStudy}
             extraLinks={extraLinks}
             paused={paused}
             onTogglePaused={() => setPaused((v) => !v)}

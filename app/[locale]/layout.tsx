@@ -100,6 +100,7 @@ export default async function LocaleLayout({
     <html
       lang={locale === "pt" ? "pt-BR" : "en"}
       className={`${figtree.variable} ${kaushan.variable}`}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
